@@ -9,13 +9,27 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            VStack(spacing: 24) {
+                Spacer()
+
+                Text(".dad")
+                    .font(.system(size: 64, weight: .bold))
+                    .multilineTextAlignment(.center)
+
+                NavigationLink(destination: CameraView()) {
+                    Text("Go")
+                        .frame(minWidth: 160, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+
+                Spacer()
+            }
+            .padding()
+            .navigationTitle("")
+            .navigationBarHidden(true)
         }
-        .padding()
     }
 }
 
